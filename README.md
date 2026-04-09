@@ -138,6 +138,42 @@ Open [http://localhost:5173](http://localhost:5173)
 
 ---
 
+## Live Deployment
+
+| Service | URL |
+|---|---|
+| Frontend | https://interview-task.netlify.app |
+| Backend API | https://interview-task-6l8l.onrender.com |
+
+### Deployment Stack
+- **Frontend** — Netlify (auto-deploys from `main` branch, `frontend/` directory)
+- **Backend** — Render (Node.js web service, `backend/` directory)
+- **Database** — MongoDB Atlas (cloud-hosted)
+
+### Backend environment variables (Render)
+
+| Variable | Description |
+|---|---|
+| `MONGO_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Secret key for signing JWTs |
+| `JWT_EXPIRY` | Token expiry (e.g. `24h`) |
+| `CLIENT_ORIGIN` | Frontend URL for CORS (e.g. `https://interview-task.netlify.app`) |
+
+### Frontend environment variables (Netlify)
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Render backend URL (e.g. `https://interview-task-6l8l.onrender.com`) |
+| `VITE_BOARD_ID` | MongoDB board ID (from `npm run seed` against Atlas) |
+
+### Re-deploying
+
+Both services auto-deploy on every push to `main`. To update environment variables, go to the respective service dashboard and trigger a manual redeploy after saving changes.
+
+> **Note:** Render free tier spins down after 15 minutes of inactivity. The first request after sleep takes ~30 seconds to wake up.
+
+---
+
 ## Running Tests
 
 ```bash
