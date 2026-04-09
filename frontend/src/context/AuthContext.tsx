@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
 import { jwtDecode } from 'jwt-decode';
 import type { AuthUser, Role } from '../types';
 
