@@ -17,7 +17,10 @@ export function useCards(boardId: string) {
     mutationFn: (vars: { columnId: ColumnId; title: string; description?: string; assignee?: string; dueDate?: string }) =>
       cardsApi.createCard({ ...vars, boardId, clientMutationId: uuidv4() }),
     onSuccess: (newCard) => {
-      queryClient.setQueryData<Card[]>(queryKey, (old = []) => [...old, newCard]);
+      queryClient.setQueryData<Card[]>(queryKey, (old = []) => {
+        if (old.find((c) => c._id === newCard._id)) return old;
+        return [...old, newCard];
+      });
     },
   });
 

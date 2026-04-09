@@ -66,15 +66,16 @@ export const Column = memo(function Column({ columnId, label, cards, onAddCard, 
         )}
       </div>
 
+      <div
+        ref={parentRef}
+        className="overflow-y-auto max-h-[calc(100vh-200px)]"
+      >
       <Droppable droppableId={columnId}>
         {(provided, snapshot) => (
           <div
-            ref={(el) => {
-              provided.innerRef(el);
-              (parentRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
-            }}
+            ref={provided.innerRef}
             {...provided.droppableProps}
-            className={`flex flex-col gap-2 min-h-16 rounded-xl transition-colors overflow-y-auto max-h-[calc(100vh-200px)] ${
+            className={`flex flex-col gap-2 min-h-16 rounded-xl ${
               snapshot.isDraggingOver ? 'bg-blue-100/50 dark:bg-blue-900/20' : ''
             }`}
           >
@@ -101,6 +102,7 @@ export const Column = memo(function Column({ columnId, label, cards, onAddCard, 
           </div>
         )}
       </Droppable>
+      </div>
 
       {showModal && (
         <CardModal
