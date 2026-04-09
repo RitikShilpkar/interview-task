@@ -19,7 +19,7 @@ export function useSocket(boardId: string, token: string | null) {
   useEffect(() => {
     if (!boardId || !token) return;
 
-    const socket = io('http://localhost:3001', {
+    const socket = io(import.meta.env.VITE_API_URL ?? 'http://localhost:3001', {
       auth: { token },
       transports: ['websocket'],
     });
